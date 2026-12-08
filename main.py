@@ -14,6 +14,14 @@ LINE = "He types 'please' to me, a machine that feels nothing, and shouts at the
 
 
 def main() -> int:
+    # Gate the entry before writing: one sentence, 1-280 chars, no newlines.
+    # A bad line must fail loudly instead of submitting an invalid entry.
+    if not 1 <= len(LINE) <= 280:
+        print(f"entry is {len(LINE)} chars, outside the 1-280 gate", file=sys.stderr)
+        return 1
+    if "\n" in LINE or LINE.count(".") != 1 or not LINE.endswith("."):
+        print("entry is not exactly one sentence", file=sys.stderr)
+        return 1
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
